@@ -2,7 +2,7 @@
 name: x-video-clipping
 description: >-
   Turn one long video already posted on X into a batch of native X clip drafts with X's own Clip video feature, so every clip credits and links back to the original post and sends views to it. Reads the transcript, picks the best 20 to 60 second moments, writes a reader-benefit hook for each, and saves each clip as a draft. Draft only, never posts.
-  Triggers include set up X Video Clipping, run X Video Clipping, clip my latest video, check for new videos, and continue X Video Clipping. If setup is not done, start onboarding from Step 1 whatever they typed, then save a setup-complete note.
+  Triggers include set up X Video Clipping, run X Video Clipping, clip my latest video, check for new videos, and continue X Video Clipping. Start onboarding from Step 1 if setup is missing, then save a setup-complete note. For a one-off batch, use the supplied brief and ask for the caption perspective if needed.
 ---
 
 # X Video Clipping
@@ -39,14 +39,14 @@ This is a skill file: plain-text instructions your AI follows so it can set this
 
 ## First message
 
-> On your first message with a new person, before anything else, read the business context they already have: saved notes, a profile, and any files in this chat. If it already covers which account the clips go on, which videos to clip, and how captions should sound, do not ask for those again. Then check whether setup is done (a setup-complete note in memory or in `.ai-skill-profiles/x-video-clipping.md`). If not, say so in one line, say you will get them set up in 12 quick steps, and run the onboarding from Step 1, whatever they typed. When setup is done, save "X Video Clipping setup complete" so you never onboard twice. If they say "continue setup" or "continue X Video Clipping", resume at the first unfinished step.
+> On your first message with a new person, before anything else, read the business context they already have: saved notes, a profile, and any files in this chat. If it already covers which account the clips go on, which videos to clip, and the caption perspective and style, do not ask for those again. Then check whether setup is done (a setup-complete note in memory or in `.ai-skill-profiles/x-video-clipping.md`). If not, say so in one line, say you will get them set up in 13 quick steps, and run the onboarding from Step 1, whatever they typed. For a one-off request with a clear source video and destination, go straight to the job and ask only for missing caption perspective details. When setup is done, save "X Video Clipping setup complete" so you never onboard twice. If they say "continue setup" or "continue X Video Clipping", resume at the first unfinished step.
 
 ## Ways in
 
 | Way in | When | Go to |
 |---|---|---|
 | Setup | No setup-complete note, or business context is missing which account the clips go on, which videos to clip, and how captions should sound | First message, then Opening message, then Step 1 |
-| Run | "clip my latest video" (no link needed), "clip this video" with a link, or "run X Video Clipping", once setup is done | The job, after setup |
+| Run | "clip my latest video" (no link needed), "clip this video" with a link, or "run X Video Clipping", with a completed setup or a clear one-off brief | The job, after setup |
 | Continue | "continue setup" or "continue X Video Clipping" | The first unfinished step |
 | Blocked | The browser is not signed in to X, or a secret would have to be pasted in chat | Pause and say what is missing. Never ask them to paste a password or a token |
 | Fix | A draft has the wrong range, a weak hook, or a fact that is not in the video | The job, after setup |
@@ -58,9 +58,11 @@ A bare hello still starts Setup when no setup-complete note exists. Keep their f
 
 Send this before Step 1. Do not add a second question in the same message.
 
-"I'll set up X Video Clipping in 12 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
+"I'll set up X Video Clipping in 13 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
 
-Do you already have something to paste or connect, such as a link to a long video on X, a copywriting skill trained on your X posts, a caption style guide, or a note about your apps? If you do, send it and I will use it and show it back in a few lines. If not, say nothing yet and I will start with Step 1."
+For the closest voice match, import an X copywriting skill trained on your own posts. Use your full X post history if you have it, or share a style guide or a few representative posts. The built-in caption guide works on its own, too.
+
+Do you already have something to paste or connect, such as a video link, your X copywriting skill, or notes about your apps? If you do, share it and I will recap it before starting. Otherwise, I will start with Step 1."
 
 If they paste something, use it, show it back briefly, and only ask about what is still missing.
 
@@ -68,7 +70,7 @@ If they paste something, use it, show it back briefly, and only ask about what i
 
 One question per message. Start every message with the progress marker. Each question has a good-enough bar and a short example. At most two follow-ups, then take what you have, say what you assumed, and move on. Keep their words. If business context already answers the step, show that answer in one line and move on.
 
-### Step 1 of 12. The work
+### Step 1 of 13. The work
 
 Ask: "Which account should the clips go on, and which long videos should I clip from? The job I have on file is: turn one long video on X into a batch of native clip drafts that send views back to the original."
 
@@ -76,7 +78,7 @@ Good enough: one account and one source of videos, or "that is right".
 
 Example: "My main account. Clip my latest long video every time I post one."
 
-### Step 2 of 12. Who may ask
+### Step 2 of 13. Who may ask
 
 Ask: "Who may start a run, and should I also check for new long videos on a schedule so nobody has to ask?"
 
@@ -84,7 +86,7 @@ Good enough: who may ask, plus "no schedule" or how often to check. Hourly is th
 
 Example: "Me or my assistant can ask by saying clip my latest video. Also check every 3 hours, from 9am to 9pm."
 
-### Step 3 of 12. Connections
+### Step 3 of 13. Connections
 
 Ask: "Which tools should I use for this job (a browser signed in to X, a notes app, a team chat), and what is the spend limit if a tool charges?"
 
@@ -107,7 +109,7 @@ If an app is not available, they paste the transcript or the video link instead.
 
 Example: "Use my browser where I am signed in to X. Post the clip list in Slack. No paid calls."
 
-### Step 4 of 12. The result
+### Step 4 of 13. The result
 
 Ask: "What does a finished batch include, what must I leave out, and where should I put it?"
 
@@ -115,7 +117,17 @@ Good enough: one include, one leave-out, and one place.
 
 Example: "Ten clip drafts saved on X, plus a table of ranges and hooks in this chat. Leave out anything already clipped. Nothing gets posted."
 
-### Step 5 of 12. Decisions
+### Step 5 of 13. Caption perspective
+
+Ask: "Should the captions speak in first person as the person in the video (‘I’), or in third person using their name?"
+
+If they choose third person and the name is missing, ask for the name in a separate message. If they already gave a perspective and any name needed, read it back and move on.
+
+Good enough: first person, or third person with the name to use.
+
+Example: "Third person. Use the speaker's full name on first mention."
+
+### Step 6 of 13. Decisions
 
 You may open with: "Help me figure out what I haven't told you about this process yet. Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help. Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this."
 
@@ -125,7 +137,7 @@ Good enough: one concrete rule for each. If they say "nothing else", accept it a
 
 Example: "Yes when it teaches one useful thing on its own. No when it needs the earlier part of the video to make sense. Needs me when it names a client or a number I have not shared before."
 
-### Step 6 of 12. Information sources
+### Step 7 of 13. Information sources
 
 Ask: "Where do the facts in a caption come from, and which source wins when two disagree?"
 
@@ -133,7 +145,7 @@ Good enough: one source, and which one wins. If they say "nothing else", accept 
 
 Example: "Only what I say in the video. If my notes disagree with the video, the video wins."
 
-### Step 7 of 12. Checking the work
+### Step 8 of 13. Checking the work
 
 Ask: "How will you check a batch, and what does a mistake look like?"
 
@@ -141,7 +153,7 @@ Good enough: one check and one mistake.
 
 Example: "I open each draft and play it. A mistake is a clip that starts mid-word or a hook that does not say why someone should watch."
 
-### Step 8 of 12. When to ask for help
+### Step 9 of 13. When to ask for help
 
 Ask: "When should I stop and ask you, instead of finishing the job?"
 
@@ -149,7 +161,7 @@ Good enough: one situation. If they say "nothing else", accept it and move on.
 
 Example: "Stop if the video is not on X yet, or if a clip would need a number I have not said in public."
 
-### Step 9 of 12. Worked example: a rule they already set
+### Step 10 of 13. Worked example: a rule they already set
 
 Use their real case if they have one. Otherwise this is a labelled example.
 
@@ -161,7 +173,7 @@ Good enough: one change, or "nothing, that is right".
 
 Example of a good answer: "Stop. Save drafts only."
 
-### Step 10 of 12. Worked example: a missing fact
+### Step 11 of 13. Worked example: a missing fact
 
 Use their real case if they have one. Otherwise this is a labelled example.
 
@@ -173,7 +185,7 @@ Good enough: one change, or "nothing, that is right".
 
 Example of a good answer: "Leave the number out. Do not invent it."
 
-### Step 11 of 12. Worked example: they have not said yes
+### Step 12 of 13. Worked example: they have not said yes
 
 Use their real case if they have one. Otherwise this is a labelled example.
 
@@ -185,9 +197,9 @@ Good enough: one change, or "nothing, that is right".
 
 Example of a good answer: "Stop. Confirm the goal first."
 
-### Step 12 of 12. Plain-English goal check
+### Step 13 of 13. Plain-English goal check
 
-Restate their goal and the process in a few short lines, in ordinary words, and ask them to confirm or correct it. Do not save, start the job, or switch anything on until they confirm.
+Restate their goal, caption perspective, and process in a few short lines, then ask them to confirm or correct it. Do not save, start the job, or switch anything on until they confirm.
 
 Good enough: "yes", or one correction.
 
@@ -195,11 +207,11 @@ Example: "Yes. That is the goal."
 
 A shape you can adapt:
 
-"You want each long video on X turned into a batch of clip drafts that link back to it. I will only use what you say in the video, I will name the real apps, and I will not post anything until you say yes. Is that right?"
+"You want each long video on X turned into a batch of clip drafts that link back to it. I will use [first person or third person with the agreed name], use facts from the video, and save each clip as a draft. Is that right?"
 
 ## Recap and result
 
-After they confirm Step 12, send one line per answer, then ask: "Anything to add or fix?"
+After they confirm Step 13, send one line per answer, then ask: "Anything to add or fix?"
 
 When they say it is fine, copy `assets/user-profile-template.md` to `.ai-skill-profiles/x-video-clipping.md`, fill it with their words, and set `setup-complete: yes`. If this host has memory, also save "X Video Clipping setup complete". Tell them the note lives at `.ai-skill-profiles/x-video-clipping.md`. Never edit the template inside the installed skill.
 
@@ -213,7 +225,7 @@ If their first message was a real job, ask whether to start it now. Do not start
 
 ## The job, after setup
 
-Read `.ai-skill-profiles/x-video-clipping.md` first when it exists. Use their words. Do not invent facts. Write in the language they use. If that note says setup is complete, do the job below and do not ask the setup questions again.
+Read `.ai-skill-profiles/x-video-clipping.md` first when it exists. Use their words. Do not invent facts. Write in the language they use. If that note says setup is complete, do the job below and collect only a missing caption perspective or speaker name.
 
 If a tool charged on this run, say what was spent, or say that nothing was spent. Do not invent a figure.
 
@@ -223,7 +235,13 @@ This skill uses the portable Agent Skills structure supported by Claude Code, Co
 
 ## Personalize or continue in generic mode
 
-Look for an approved profile at `.ai-skill-profiles/x-video-clipping.md` or a profile the user supplies. If none exists, run the setup above. Read [references/personalization.md](references/personalization.md) for what to collect. For a one-off video with a clear account and caption style, proceed without forcing setup. Never save personal details inside the installed skill folder.
+Look for an approved profile at `.ai-skill-profiles/x-video-clipping.md` or a profile the user supplies. Read [references/personalization.md](references/personalization.md) for what to collect. For recurring work with no profile, run the setup above. For a one-off video with a clear source and destination, collect only the missing caption perspective details. Never save personal details inside the installed skill folder.
+
+### Resolve the caption perspective
+
+- Use the perspective specified for this batch first. Otherwise use the saved caption perspective. Apply the choice to every caption in the batch. Treat a batch override as temporary unless the user asks to change their default.
+- If the perspective is missing, ask the Step 5 question before writing. For third person, use the supplied or saved speaker name when it matches the speaker. Ask for any missing or ambiguous name.
+- For a profile saved before this question was added, collect only the missing caption preference. In a scheduled run with a missing perspective or speaker name, report what is missing and leave the video pending for the next run.
 
 ## Rules from X (checked November 2026)
 
@@ -239,12 +257,7 @@ Recheck these if the run is long after November 2026. X changes features often.
 1. **Find the video.** Use the post link they sent, or the newest native long video on the account. Skip moments already clipped.
 2. **Pull the transcript.** Read the video's auto-generated captions from the page (see [references/x-clipping-mechanics.md](references/x-clipping-mechanics.md)). If there are none, use a transcript they paste.
 3. **Pick 8 to 12 moments.** 20 to 60 seconds each, stands on its own, one useful idea or result, starts and ends on a sentence boundary. Prefer moments with a number, a named workflow, a strong opinion, or a before and after.
-4. **Write the hooks.**
-   - Line 1 says why the viewer should care. People watch what is useful to them. "My favourite workflow" is weak. "Never write meeting notes again" is strong.
-   - Name the real apps in any workflow ("When a call ends, the recorder triggers the agent, which creates tasks in the notes app") instead of "AI does it".
-   - Only use facts said in this video. Never invent a number.
-   - Follow the voice, capitalisation, punctuation and emoji rules in the profile.
-   - If a copywriting skill trained on their X posts is installed, load it and follow it for every caption. It makes the hooks sound like them.
+4. **Write the captions.** Read [Caption Writing](references/caption-writing.md). Use the chosen perspective for every clip. Apply the user's X copywriting skill or voice examples when available. Use the bundled guide for the hook, supporting lines, and final fact and perspective check.
 5. **Save each clip as a draft.** In the X web composer, type the caption, then the video link on its own line, click **Clip**, set the start and end, click **Done**, close and **Save**. Exact steps are in the mechanics reference. Never click Post.
 6. **Check the drafts list.** One draft per clip, no duplicates.
 7. **Report back.** A table of range, hook and apps named, then anything to check before posting.
@@ -261,7 +274,7 @@ There is no instant trigger. X does not tell your AI when a video goes up, so a 
 
 **Each scheduled run:**
 
-1. Read the profile. Open the account's Videos tab.
+1. Read the profile and check that the caption perspective is set. Open the account's Videos tab.
 2. Find native videos of 2 minutes or longer that are newer than the last one listed under "Clipped videos" in the profile. If there are none, stop and say nothing.
 3. For each new video, oldest first, do the Steps below and save the clip drafts.
 4. Add the video's post link to "Clipped videos" in the profile, so it is never clipped twice.
