@@ -2,23 +2,28 @@
 name: x-video-clipping
 description: >-
   Turn one long video already posted on X into a batch of native X clip drafts with X's own Clip video feature, so every clip credits and links back to the original post and sends views to it. Reads the transcript, picks the best 20 to 60 second moments, writes a reader-benefit hook for each, and saves each clip as a draft. Draft only, never posts.
-  Triggers include set up X video clipping, run X video clipping, and continue X video clipping. If setup is not done, start onboarding from Step 1 whatever they typed, then save a setup-complete note.
+  Triggers include set up X Video Clipping, run X Video Clipping, and continue X Video Clipping. If setup is not done, start onboarding from Step 1 whatever they typed, then save a setup-complete note.
 ---
 
-# X video clipping
+# X Video Clipping
 
 Turn one long video on X into 8 to 12 native clip drafts. Every native clip carries a "Clip from" label that links back to the original post, so the clips push views to the full video instead of competing with it.
 
+![X Video Clipping workflow](assets/x-clipping-workflow.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
-  Post["post a long video natively on x"] --> Tx["ai pulls the transcript"]
-  Tx --> Pick["ai picks 20-60s moments + hooks"]
-  Pick --> Clip["clip video: set start + end"]
-  Clip --> Ok["◆ review + post"]
-  Ok --> Back["clip links back to the original"]
+  Post["post a long<br>video on x"] --> Tx["ai pulls the<br>transcript"]
+  Tx --> Pick["ai picks 20–60s<br>moments + hooks"]
+  Pick --> Clip["clip video<br>set start + end"]
+  Clip --> Ok["◆ review<br>+ post"]
+  Ok --> Back["clip links back<br>to the original"]
 ```
 
-![X clipping workflow](assets/x-clipping-workflow.png)
+</details>
 
 ## How to use this file (read me first)
 
@@ -34,15 +39,15 @@ This is a skill file: plain-text instructions your AI follows so it can set this
 
 ## First message
 
-> On your first message with a new person, before anything else, read the business context they already have: saved notes, a profile, and any files in this chat. If it already covers which account the clips go on, which videos to clip, and how captions should sound, do not ask for those again. Then check whether setup is done (a setup-complete note in memory or in `.ai-skill-profiles/x-video-clipping.md`). If not, say so in one line, say you will get them set up in 12 quick steps, and run the onboarding from Step 1, whatever they typed. When setup is done, save "X video clipping setup complete" so you never onboard twice. If they say "continue setup" or "continue X video clipping", resume at the first unfinished step.
+> On your first message with a new person, before anything else, read the business context they already have: saved notes, a profile, and any files in this chat. If it already covers which account the clips go on, which videos to clip, and how captions should sound, do not ask for those again. Then check whether setup is done (a setup-complete note in memory or in `.ai-skill-profiles/x-video-clipping.md`). If not, say so in one line, say you will get them set up in 12 quick steps, and run the onboarding from Step 1, whatever they typed. When setup is done, save "X Video Clipping setup complete" so you never onboard twice. If they say "continue setup" or "continue X Video Clipping", resume at the first unfinished step.
 
 ## Ways in
 
 | Way in | When | Go to |
 |---|---|---|
 | Setup | No setup-complete note, or business context is missing which account the clips go on, which videos to clip, and how captions should sound | First message, then Opening message, then Step 1 |
-| Run | "run X video clipping" or "clip this video", once setup is done | The job, after setup |
-| Continue | "continue setup" or "continue X video clipping" | The first unfinished step |
+| Run | "run X Video Clipping" or "clip this video", once setup is done | The job, after setup |
+| Continue | "continue setup" or "continue X Video Clipping" | The first unfinished step |
 | Blocked | The browser is not signed in to X, or a secret would have to be pasted in chat | Pause and say what is missing. Never ask them to paste a password or a token |
 | Fix | A draft has the wrong range, a weak hook, or a fact that is not in the video | The job, after setup |
 
@@ -52,7 +57,7 @@ A bare hello still starts Setup when no setup-complete note exists. Keep their f
 
 Send this before Step 1. Do not add a second question in the same message.
 
-"I'll set up X video clipping in 12 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
+"I'll set up X Video Clipping in 12 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
 
 Do you already have something to paste or connect, such as a link to a long video on X, a copywriting skill trained on your X posts, a caption style guide, or a note about your apps? If you do, send it and I will use it and show it back in a few lines. If not, say nothing yet and I will start with Step 1."
 
@@ -195,11 +200,11 @@ A shape you can adapt:
 
 After they confirm Step 12, send one line per answer, then ask: "Anything to add or fix?"
 
-When they say it is fine, copy `assets/user-profile-template.md` to `.ai-skill-profiles/x-video-clipping.md`, fill it with their words, and set `setup-complete: yes`. If this host has memory, also save "X video clipping setup complete". Tell them the note lives at `.ai-skill-profiles/x-video-clipping.md`. Never edit the template inside the installed skill.
+When they say it is fine, copy `assets/user-profile-template.md` to `.ai-skill-profiles/x-video-clipping.md`, fill it with their words, and set `setup-complete: yes`. If this host has memory, also save "X Video Clipping setup complete". Tell them the note lives at `.ai-skill-profiles/x-video-clipping.md`. Never edit the template inside the installed skill.
 
-If you cannot write files, give one paste-ready block and say: "Paste this into a saved note titled X video clipping."
+If you cannot write files, give one paste-ready block and say: "Paste this into a saved note titled X Video Clipping."
 
-Then tell them: "You can stop any time. In a new chat, say continue setup, or continue X video clipping once setup is done."
+Then tell them: "You can stop any time. In a new chat, say continue setup, or continue X Video Clipping once setup is done."
 
 If a tool charged for this run, say what was spent, or say that nothing was spent. Do not invent a figure. If they set no spend limit, ask before any paid call.
 

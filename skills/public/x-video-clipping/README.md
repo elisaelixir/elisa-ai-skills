@@ -1,16 +1,30 @@
-# X video clipping
+# X Video Clipping
 
 Turn one long video on X into a batch of native clip drafts. Every clip credits the original post and links back to it, so the clips send views to the full video.
 
 When you import it, it walks you through setup step by step in the chat, one question at a time.
 
-![X clipping workflow](assets/x-clipping-workflow.png)
+![X Video Clipping workflow](assets/x-clipping-workflow.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+  Post["post a long<br>video on x"] --> Tx["ai pulls the<br>transcript"]
+  Tx --> Pick["ai picks 20–60s<br>moments + hooks"]
+  Pick --> Clip["clip video<br>set start + end"]
+  Clip --> Ok["◆ review<br>+ post"]
+  Ok --> Back["clip links back<br>to the original"]
+```
+
+</details>
 
 ## What it does and what it doesn't do
 
 It does:
 
-- Walks you through setup step by step on a new chat, then does the X video clipping job.
+- Walks you through setup step by step on a new chat, then does the X Video Clipping job.
 - Reads business context you already saved so you are not asked twice.
 - Reads the video's auto-captions on X, picks 8 to 12 moments of 20 to 60 seconds, and writes a reader-benefit hook for each that names the real apps.
 - Saves each clip as a draft on X with X's own Clip video feature.

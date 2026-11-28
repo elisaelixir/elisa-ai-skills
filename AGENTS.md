@@ -30,6 +30,8 @@ Every skill here follows the same rules Grok Bot's Builder follows, from `skills
 - a Connections step for Grok Bot, Claude, ChatGPT and Cursor, with a paste fallback and no tokens in chat
 - a gap interview with worked examples, a plain-English goal check, a recap, a saved setup note under `.ai-skill-profiles/<name>.md` (or a paste-ready block), and a continue phrase
 - a Mermaid workflow diagram near the top
+- skill titles in Title Case (for example "X Video Clipping"); the folder and frontmatter `name` stay lowercase with hyphens
+- the intro diagram shows the house-style image, with its Mermaid source under it in a collapsed "Diagram source (Mermaid)" block
 - no person names, handles, private links, prices, client details or brand calls to action inside the setup
 
 Run the canonical repository's `python scripts/check_guided_setup.py` on the skill before it is copied here.
