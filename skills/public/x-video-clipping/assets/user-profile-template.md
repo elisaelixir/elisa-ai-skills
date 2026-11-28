@@ -1,6 +1,6 @@
 ---
 skill: x-video-clipping
-profile_version: 1
+profile_version: 2
 setup-complete: no
 updated: YYYY-MM-DD
 ---
@@ -24,7 +24,9 @@ updated: YYYY-MM-DD
 
 ## Captions
 
-- Caption style or skill to follow: TODO_REQUIRED
+- Caption perspective (first person / third person): TODO_REQUIRED
+- Speaker name for third person: TODO_IF_THIRD_PERSON
+- Caption style, writing skill, or reference posts (optional):
 - Apps to name in workflow clips: TODO_REQUIRED
 - Hook rule (reader benefit first): yes
 - Numbers that need fresh confirmation:

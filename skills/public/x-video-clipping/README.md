@@ -37,9 +37,11 @@ It does not:
 - Invent numbers, results or apps that are not in the video.
 - Put the same clip on more than one account.
 
-## Works best with a copywriting skill
+## Caption voice
 
-Pair this with a copywriting skill trained on your own X posts. This skill picks the moments and writes a hook for each clip. A copywriting skill that knows your voice makes every caption sound like you. If one is installed, this skill uses it for every caption.
+For best results, import an X copywriting skill trained on your own posts. Use your full post history if you have it, or share a style guide or a few posts that sound like you. The [built-in caption guide](references/caption-writing.md) also works on its own.
+
+During setup, choose first person (“I”) or third person (the speaker’s name). You can change that choice for any batch. If you choose third person, give the name you want in the captions.
 
 ## What's in the folder
 
@@ -52,6 +54,7 @@ x-video-clipping/
 │   └── x-clipping-workflow.png
 ├── references/
 │   ├── personalization.md
+│   ├── caption-writing.md
 │   └── x-clipping-mechanics.md
 ├── README.md
 └── SKILL.md
@@ -89,8 +92,8 @@ Then just say hi. It will walk you through setup.
 
 - a long video (2 minutes or more) already posted natively on X
 - a browser signed in to X, or the transcript pasted in
-- how captions should sound and which apps to name (a copywriting skill trained on your X posts is best)
-- a yes before anything is posted
+- first-person or third-person captions, with the speaker’s name for third person
+- any preferences for tone and which app names to include
 
 ## Licence
 
