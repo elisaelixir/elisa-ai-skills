@@ -54,7 +54,7 @@ Send this before Step 1. Do not add a second question in the same message.
 
 "I'll set up X video clipping in 12 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
 
-Do you already have something to paste or connect, such as a link to a long video on X, a caption style guide, or a note about your apps? If you do, send it and I will use it and show it back in a few lines. If not, say nothing yet and I will start with Step 1."
+Do you already have something to paste or connect, such as a link to a long video on X, a copywriting skill trained on your X posts, a caption style guide, or a note about your apps? If you do, send it and I will use it and show it back in a few lines. If not, say nothing yet and I will start with Step 1."
 
 If they paste something, use it, show it back briefly, and only ask about what is still missing.
 
@@ -238,6 +238,7 @@ Recheck these if the run is long after November 2026. X changes features often.
    - Name the real apps in any workflow ("When a call ends, the recorder triggers the agent, which creates tasks in the notes app") instead of "AI does it".
    - Only use facts said in this video. Never invent a number.
    - Follow the voice, capitalisation, punctuation and emoji rules in the profile.
+   - If a copywriting skill trained on their X posts is installed, load it and follow it for every caption. It makes the hooks sound like them.
 5. **Save each clip as a draft.** In the X web composer, type the caption, then the video link on its own line, click **Clip**, set the start and end, click **Done**, close and **Save**. Exact steps are in the mechanics reference. Never click Post.
 6. **Check the drafts list.** One draft per clip, no duplicates.
 7. **Report back.** A table of range, hook and apps named, then anything to check before posting.

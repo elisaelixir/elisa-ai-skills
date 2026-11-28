@@ -4,14 +4,7 @@ Turn one long video on X into a batch of native clip drafts. Every clip credits 
 
 When you import it, it walks you through setup step by step in the chat, one question at a time.
 
-```mermaid
-flowchart LR
-  Post["post a long video natively on x"] --> Tx["ai pulls the transcript"]
-  Tx --> Pick["ai picks 20-60s moments + hooks"]
-  Pick --> Clip["clip video: set start + end"]
-  Clip --> Ok["◆ review + post"]
-  Ok --> Back["clip links back to the original"]
-```
+![X clipping workflow](assets/x-clipping-workflow.png)
 
 ## What it does and what it doesn't do
 
@@ -28,6 +21,10 @@ It does not:
 - Post, schedule, reply or like anything. Drafts only.
 - Invent numbers, results or apps that are not in the video.
 - Put the same clip on more than one account.
+
+## Works best with a copywriting skill
+
+Pair this with a copywriting skill trained on your own X posts. This skill picks the moments and writes a hook for each clip. A copywriting skill that knows your voice makes every caption sound like you. If one is installed, this skill uses it for every caption.
 
 ## What's in the folder
 
@@ -77,7 +74,7 @@ Then just say hi. It will walk you through setup.
 
 - a long video (2 minutes or more) already posted natively on X
 - a browser signed in to X, or the transcript pasted in
-- how captions should sound and which apps to name
+- how captions should sound and which apps to name (a copywriting skill trained on your X posts is best)
 - a yes before anything is posted
 
 ## Licence
