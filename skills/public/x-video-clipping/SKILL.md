@@ -2,7 +2,7 @@
 name: x-video-clipping
 description: >-
   Turn one long video already posted on X into a batch of native X clip drafts with X's own Clip video feature, so every clip credits and links back to the original post and sends views to it. Reads the transcript, picks the best 20 to 60 second moments, writes a reader-benefit hook for each, and saves each clip as a draft. Draft only, never posts.
-  Triggers include set up X Video Clipping, run X Video Clipping, and continue X Video Clipping. If setup is not done, start onboarding from Step 1 whatever they typed, then save a setup-complete note.
+  Triggers include set up X Video Clipping, run X Video Clipping, clip my latest video, check for new videos, and continue X Video Clipping. If setup is not done, start onboarding from Step 1 whatever they typed, then save a setup-complete note.
 ---
 
 # X Video Clipping
@@ -46,10 +46,11 @@ This is a skill file: plain-text instructions your AI follows so it can set this
 | Way in | When | Go to |
 |---|---|---|
 | Setup | No setup-complete note, or business context is missing which account the clips go on, which videos to clip, and how captions should sound | First message, then Opening message, then Step 1 |
-| Run | "run X Video Clipping" or "clip this video", once setup is done | The job, after setup |
+| Run | "clip my latest video" (no link needed), "clip this video" with a link, or "run X Video Clipping", once setup is done | The job, after setup |
 | Continue | "continue setup" or "continue X Video Clipping" | The first unfinished step |
 | Blocked | The browser is not signed in to X, or a secret would have to be pasted in chat | Pause and say what is missing. Never ask them to paste a password or a token |
 | Fix | A draft has the wrong range, a weak hook, or a fact that is not in the video | The job, after setup |
+| Scheduled check | A scheduled task fires, or they say "check for new videos" | The job, after setup: Run on a schedule |
 
 A bare hello still starts Setup when no setup-complete note exists. Keep their first message and come back to it after they confirm the goal. Never ask again for anything already in their business context. If a step is already answered, show that answer in one line and move on.
 
@@ -77,11 +78,11 @@ Example: "My main account. Clip my latest long video every time I post one."
 
 ### Step 2 of 12. Who may ask
 
-Ask: "Who may start a run, and what must they hand you before you begin?"
+Ask: "Who may start a run, and should I also check for new long videos on a schedule so nobody has to ask?"
 
-Good enough: who may ask, plus one thing you need or "nothing else".
+Good enough: who may ask, plus "no schedule" or how often to check. Hourly is the most often a scheduled task can run.
 
-Example: "Me or my assistant. Start when one of us sends the link to the video post."
+Example: "Me or my assistant can ask by saying clip my latest video. Also check every 3 hours, from 9am to 9pm."
 
 ### Step 3 of 12. Connections
 
@@ -247,6 +248,26 @@ Recheck these if the run is long after November 2026. X changes features often.
 5. **Save each clip as a draft.** In the X web composer, type the caption, then the video link on its own line, click **Clip**, set the start and end, click **Done**, close and **Save**. Exact steps are in the mechanics reference. Never click Post.
 6. **Check the drafts list.** One draft per clip, no duplicates.
 7. **Report back.** A table of range, hook and apps named, then anything to check before posting.
+
+## Run on a schedule (optional)
+
+There is no instant trigger. X does not tell your AI when a video goes up, so a scheduled task checks the account instead. Nobody has to send a link.
+
+**Set it up once** (only after they confirm the goal in setup):
+
+- **Claude:** create a scheduled task that runs at the times they chose, with the prompt "Run X Video Clipping: check for new videos". It must run on the computer where the browser is signed in to X, so the Claude desktop app has to be open.
+- **Grok Bot:** add a routine with the same prompt.
+- **ChatGPT or Cursor:** use the host's scheduled tasks or automations if it has them. If not, they say "check for new videos" whenever they want a run.
+
+**Each scheduled run:**
+
+1. Read the profile. Open the account's Videos tab.
+2. Find native videos of 2 minutes or longer that are newer than the last one listed under "Clipped videos" in the profile. If there are none, stop and say nothing.
+3. For each new video, oldest first, do the Steps below and save the clip drafts.
+4. Add the video's post link to "Clipped videos" in the profile, so it is never clipped twice.
+5. Tell them once: how many drafts, for which video, and where to review them. Use the channel they chose in setup, or the chat.
+
+If the browser is not signed in to X, or the page will not load, stop and tell them. Do not try again in a loop. A scheduled run saves drafts only. It never posts.
 
 ## Output shape
 

@@ -12,6 +12,7 @@ updated: YYYY-MM-DD
 - Account the clips go on: TODO_REQUIRED
 - Which videos to clip (latest long video, a named series, any link sent): TODO_REQUIRED
 - Who may start a run: TODO_REQUIRED
+- Scheduled check (no / how often, which hours):
 - Browser that is signed in to X:
 
 ## Result
@@ -35,6 +36,12 @@ updated: YYYY-MM-DD
 - A moment is a no when:
 - Ask me first when:
 - How I check a batch:
+
+## Clipped videos
+
+Post links of videos already clipped, newest last. Never clip these again.
+
+- 
 
 ## Repeated edits
 

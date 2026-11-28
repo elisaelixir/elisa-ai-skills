@@ -28,6 +28,7 @@ It does:
 - Reads business context you already saved so you are not asked twice.
 - Reads the video's auto-captions on X, picks 8 to 12 moments of 20 to 60 seconds, and writes a reader-benefit hook for each that names the real apps.
 - Saves each clip as a draft on X with X's own Clip video feature.
+- Can check your account on a schedule and clip each new long video on its own, so you never have to send a link.
 - Saves a setup note, or gives you one block to paste, and tells you where it lives.
 
 It does not:
