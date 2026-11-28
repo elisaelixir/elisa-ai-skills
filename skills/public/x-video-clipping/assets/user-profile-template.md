@@ -5,7 +5,7 @@ setup-complete: no
 updated: YYYY-MM-DD
 ---
 
-# X video clipping profile
+# X Video Clipping profile
 
 ## Account and source
 

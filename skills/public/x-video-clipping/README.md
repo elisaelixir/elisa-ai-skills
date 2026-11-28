@@ -1,23 +1,30 @@
-# X video clipping
+# X Video Clipping
 
 Turn one long video on X into a batch of native clip drafts. Every clip credits the original post and links back to it, so the clips send views to the full video.
 
 When you import it, it walks you through setup step by step in the chat, one question at a time.
 
+![X Video Clipping workflow](assets/x-clipping-workflow.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
-  Post["post a long video natively on x"] --> Tx["ai pulls the transcript"]
-  Tx --> Pick["ai picks 20-60s moments + hooks"]
-  Pick --> Clip["clip video: set start + end"]
-  Clip --> Ok["◆ review + post"]
-  Ok --> Back["clip links back to the original"]
+  Post["post a long<br>video on x"] --> Tx["ai pulls the<br>transcript"]
+  Tx --> Pick["ai picks 20–60s<br>moments + hooks"]
+  Pick --> Clip["clip video<br>set start + end"]
+  Clip --> Ok["◆ review<br>+ post"]
+  Ok --> Back["clip links back<br>to the original"]
 ```
+
+</details>
 
 ## What it does and what it doesn't do
 
 It does:
 
-- Walks you through setup step by step on a new chat, then does the X video clipping job.
+- Walks you through setup step by step on a new chat, then does the X Video Clipping job.
 - Reads business context you already saved so you are not asked twice.
 - Reads the video's auto-captions on X, picks 8 to 12 moments of 20 to 60 seconds, and writes a reader-benefit hook for each that names the real apps.
 - Saves each clip as a draft on X with X's own Clip video feature.
@@ -28,6 +35,10 @@ It does not:
 - Post, schedule, reply or like anything. Drafts only.
 - Invent numbers, results or apps that are not in the video.
 - Put the same clip on more than one account.
+
+## Works best with a copywriting skill
+
+Pair this with a copywriting skill trained on your own X posts. This skill picks the moments and writes a hook for each clip. A copywriting skill that knows your voice makes every caption sound like you. If one is installed, this skill uses it for every caption.
 
 ## What's in the folder
 
@@ -77,7 +88,7 @@ Then just say hi. It will walk you through setup.
 
 - a long video (2 minutes or more) already posted natively on X
 - a browser signed in to X, or the transcript pasted in
-- how captions should sound and which apps to name
+- how captions should sound and which apps to name (a copywriting skill trained on your X posts is best)
 - a yes before anything is posted
 
 ## Licence
