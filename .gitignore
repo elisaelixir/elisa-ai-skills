@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.log
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+.cache/
+*.zip
+.ai-skill-profiles/

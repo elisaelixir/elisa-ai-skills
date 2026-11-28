@@ -1,0 +1,4 @@
+interface:
+  display_name: "X Video Clipping"
+  short_description: "Turn one long X video into native clip drafts"
+  default_prompt: "Use $x-video-clipping to turn my latest long video on X into native clip drafts with reader-benefit hooks. Save drafts only. Do not post."

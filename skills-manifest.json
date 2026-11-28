@@ -1,0 +1,18 @@
+{
+  "canonical_repository": "elisaelixir/elisa-ai-skills-private",
+  "distribution_repository": "elisaelixir/elisa-ai-skills",
+  "skills": [
+    {
+      "name": "x-video-clipping",
+      "visibility": "public"
+    }
+  ],
+  "external_installations": [
+    {
+      "name": "humanizing-writing",
+      "source": "AshwinSathian/humanize-writing-skill",
+      "license": "MIT",
+      "policy": "Keep as an external installed dependency; do not copy into Elisa repositories."
+    }
+  ]
+}

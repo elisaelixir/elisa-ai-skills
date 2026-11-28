@@ -1,0 +1,85 @@
+# X video clipping
+
+Turn one long video on X into a batch of native clip drafts. Every clip credits the original post and links back to it, so the clips send views to the full video.
+
+When you import it, it walks you through setup step by step in the chat, one question at a time.
+
+```mermaid
+flowchart LR
+  Post["post a long video natively on x"] --> Tx["ai pulls the transcript"]
+  Tx --> Pick["ai picks 20-60s moments + hooks"]
+  Pick --> Clip["clip video: set start + end"]
+  Clip --> Ok["◆ review + post"]
+  Ok --> Back["clip links back to the original"]
+```
+
+## What it does and what it doesn't do
+
+It does:
+
+- Walks you through setup step by step on a new chat, then does the X video clipping job.
+- Reads business context you already saved so you are not asked twice.
+- Reads the video's auto-captions on X, picks 8 to 12 moments of 20 to 60 seconds, and writes a reader-benefit hook for each that names the real apps.
+- Saves each clip as a draft on X with X's own Clip video feature.
+- Saves a setup note, or gives you one block to paste, and tells you where it lives.
+
+It does not:
+
+- Post, schedule, reply or like anything. Drafts only.
+- Invent numbers, results or apps that are not in the video.
+- Put the same clip on more than one account.
+
+## What's in the folder
+
+```text
+x-video-clipping/
+├── agents/
+│   └── openai.yaml
+├── assets/
+│   ├── user-profile-template.md
+│   └── x-clipping-workflow.png
+├── references/
+│   ├── personalization.md
+│   └── x-clipping-mechanics.md
+├── README.md
+└── SKILL.md
+```
+
+Keep the folder name exactly `x-video-clipping`.
+
+## How to install it
+
+Keep these files together. Do not rename the folder.
+
+### Grok Bot
+
+1. Open the agent you want to teach.
+2. Add a skill and upload this whole folder.
+
+### Claude
+
+1. Copy this folder to `~/.claude/skills/x-video-clipping/` for yourself, or to the project's `.claude/skills/x-video-clipping/`.
+2. Start a new chat so the skill is picked up.
+
+### ChatGPT
+
+1. In a project that accepts skills, add this folder. If the project only accepts files, add `SKILL.md` and `README.md` together and keep the `assets` and `references` folders with them.
+2. Start a new chat.
+
+### Cursor
+
+1. Copy this folder to the project's `.cursor/skills/x-video-clipping/`, or to `~/.cursor/skills/x-video-clipping/` if you want it in every project.
+2. Start a new chat.
+
+Then just say hi. It will walk you through setup.
+
+## What it needs from you
+
+- a long video (2 minutes or more) already posted natively on X
+- a browser signed in to X, or the transcript pasted in
+- how captions should sound and which apps to name
+- a yes before anything is posted
+
+## Licence
+
+© 2026 ELISA COLLETE MARKETING MANAGEMENT SOC LLC

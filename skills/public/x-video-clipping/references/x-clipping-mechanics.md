@@ -1,0 +1,78 @@
+# X clipping mechanics
+
+Working notes for the browser steps. Tested on the X web app on 27 November 2026. X changes its markup often, so if a selector stops matching, look for the same `aria-label` or visible text before guessing.
+
+## 1. Read the auto-caption transcript
+
+Open the video post in a tab, turn on network tracking, then reload so the video requests are captured. Look for the master playlist on `video.twimg.com/amplify_video/<media id>/pl/<name>.m3u8`.
+
+Run this in the page (the shell usually cannot reach `video.twimg.com`):
+
+```js
+const base = 'https://video.twimg.com';
+const master = await fetch(MASTER_M3U8_URL).then(r => r.text());
+const subUri = master.match(/TYPE=SUBTITLES[^\n]*URI="([^"]+)"/)[1];
+const subPl = await fetch(base + subUri).then(r => r.text());
+const vttPath = subPl.split('\n').find(l => l && !l.startsWith('#'));
+const vtt = await fetch(vttPath.startsWith('http') ? vttPath : base + vttPath).then(r => r.text());
+const toSec = t => t.split(':').reduce((a, b) => a * 60 + +b, 0);
+const cues = [];
+let start = null;
+for (const line of vtt.split('\n')) {
+  const m = line.match(/^(\d{2}:\d{2}:\d{2})\.\d{3} -->/);
+  if (m) { start = toSec(m[1]); continue; }
+  if (start !== null && line.trim() && !/WEBVTT|X-TIMESTAMP/.test(line)) {
+    cues.push([start, line.replace(/<[^>]+>/g, '').trim()]);
+    start = null;
+  }
+}
+window.__cues = cues;
+cues.length;
+```
+
+Tool results cut off long single strings at about 1,000 characters. Return the transcript as an array of short strings (for example 15-second buckets) in slices, not as one string.
+
+## 2. Pick ranges
+
+- Use cue start times as boundaries. A clip is 5 to 60 seconds and at most 30% of the video. Aim for 20 to 60.
+- Check the first cue of each range starts a sentence. If it starts mid-sentence, move the start back one second or to the previous cue.
+- Look up exact cue times around each boundary before setting them.
+
+## 3. Make a clip draft in the composer
+
+1. Open the composer (`/compose/post`) and click into the text box.
+2. Type the caption one line at a time and press Enter between lines. `document.execCommand('insertText')` with newlines keeps only the last line, so do not paste multi-line text.
+3. On a new line, type `https://x.com/<handle>/status/<status id>/video/1`. X replaces it with an embed that has a **Clip** button.
+4. Click **Clip**. Three range sliders appear:
+   - `Clip position`: the start of the 60-second window (0 to video length minus 60)
+   - `Clip start` and `Clip end`: seconds, limited to that window
+5. React ignores a plain `value =` change. Set them like this, in this order, then click **Done**:
+
+```js
+const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+const set = (label, v) => {
+  const i = document.querySelector(`input[aria-label="${label}"]`);
+  setter.call(i, String(v));
+  i.dispatchEvent(new Event('input', { bubbles: true }));
+  i.dispatchEvent(new Event('change', { bubbles: true }));
+};
+set('Clip position', START); await new Promise(r => setTimeout(r, 600));
+set('Clip start', START);    await new Promise(r => setTimeout(r, 400));
+set('Clip end', END);
+[...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Done').click();
+```
+
+6. Check the embed label now reads "Clip from <name>".
+7. Click the composer's **Close** button, then **Save** in the "Save post?" dialog. Never click Post.
+
+You can also start from the video post itself: Repost (or Reposted) → **Clip video** opens the same editor with the clip already attached.
+
+## 4. Edit an existing draft
+
+Drafts → Unsent posts lists each draft as `[data-testid="unsentTweet"]`. Clicking one reopens it with the caption and the video link (with `?t=start,end`). To change it: select all, delete, retype the caption and the link, click **Clip**, set the range again, then Close → Save. Saving a reopened draft updates it in place. It does not create a copy.
+
+## 5. Known limits
+
+- A saved draft keeps the range as `?t=start,end` on the link. Whether it reopens as a clip or as a plain link is not confirmed, so check for "Clip from" before posting.
+- Drafts made on the web app may not show in the phone app. Post them from the web.
+- The built-in browser profile may not be signed in to X. Use the browser where the person is signed in.
