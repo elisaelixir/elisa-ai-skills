@@ -18,8 +18,8 @@ Turn one long video on X into 8 to 12 native clip drafts. Every native clip carr
 flowchart LR
   Post["post a long<br>video on x"] --> Tx["ai pulls the<br>transcript"]
   Tx --> Pick["ai picks 20–60s<br>moments + hooks"]
-  Pick --> Clip["clip video<br>set start + end"]
-  Clip --> Ok["◆ review<br>+ post"]
+  Pick --> Clip["ai clips +<br>saves drafts"]
+  Clip --> Ok["◆ you review<br>+ post"]
   Ok --> Back["clip links back<br>to the original"]
 ```
 
