@@ -71,11 +71,30 @@ set('Clip end', END);
 
 You can also start from the video post itself: Repost (or Reposted) → **Clip video** opens the same editor with the clip already attached.
 
-## 4. Edit an existing draft
+## 4. Schedule a clip instead of saving a draft
+
+Only when the person chose a posting schedule. After the clip label reads "Clip from":
+
+1. Check the composer says "You're posting for @handle" with the right account if it is a delegate account, and that the character counter is not negative (280 without X Premium; the link counts as 23).
+2. Click the composer's `button[aria-label="Schedule post"]`. The dialog has six selects, in this order: month (`1`-`12`), day, year, hour (`1`-`12`), minute (`0`-`59`) and `am`/`pm`. It shows "Will send on ..." and the time zone.
+3. Set them the same way as the sliders (native setter, then a `change` event), check the "Will send on" line, click **Confirm**, then click the composer's **Schedule** button (it replaces **Post**).
+4. A toast reads "Your post will be sent on ...". The post is listed under Drafts → **Scheduled** (`/compose/post/unsent/scheduled`) with its range as `?t=start,end` on the link.
+
+```js
+const d = [...document.querySelectorAll('[role=dialog]')].pop();
+const ss = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set;
+const sel = (id, v) => { const s = d.querySelector('#' + id); ss.call(s, String(v)); s.dispatchEvent(new Event('change', { bubbles: true })); };
+sel('SELECTOR_1', MONTH); sel('SELECTOR_2', DAY); sel('SELECTOR_3', YEAR);
+sel('SELECTOR_4', HOUR); sel('SELECTOR_5', MINUTE); sel('SELECTOR_6', 'am' /* or 'pm' */);
+```
+
+The select ids are X's current markup. If they change, find the selects by their Month, Day, Year, Hour, Minute and AM/PM labels.
+
+## 5. Edit an existing draft
 
 Drafts → Unsent posts (`/compose/post/unsent/drafts`) lists each draft as `[data-testid="unsentTweet"]`. The list loads a second or two after the page, so wait for it before deciding a draft is missing. The preview cuts long drafts off with "...", so the `?t=` range may not show in the list even when it is saved. Clicking one reopens it with the caption and the video link (with `?t=start,end`). To change it: select all, delete, retype the caption and the link, click **Clip**, set the range again, then Close → Save. Saving a reopened draft updates it in place. It does not create a copy.
 
-## 5. Known limits
+## 6. Known limits
 
 - A saved draft keeps the range as `?t=start,end` on the link, but it reopens as a plain link, not a clip (confirmed 2 December 2026). Before posting, click **Clip** and set the range from the `?t=` numbers again, then check for "Clip from".
 - Drafts made on the web app may not show in the phone app. Post them from the web.

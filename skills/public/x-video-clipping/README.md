@@ -29,13 +29,13 @@ It does:
 - Walks you through setup step by step on a new chat, then does the X Video Clipping job.
 - Reads business context you already saved so you are not asked twice.
 - Reads the video's auto-captions on X, picks 8 to 12 moments of 20 to 60 seconds, and writes a reader-benefit hook for each that names the real apps.
-- Saves each clip as a draft on X with X's own Clip video feature.
+- Saves each clip as a draft on X with X's own Clip video feature, or schedules them on X if you choose a posting schedule during setup (how many a day, what times, from when).
 - Can check your account on a schedule and clip each new long video on its own, so you never have to send a link.
 - Saves a setup note, or gives you one block to paste, and tells you where it lives.
 
 It does not:
 
-- Post, schedule, reply or like anything. Drafts only.
+- Post anything straight away, reply or like. It only schedules if you asked for a schedule.
 - Invent numbers, results or apps that are not in the video.
 - Put the same clip on more than one account.
 
