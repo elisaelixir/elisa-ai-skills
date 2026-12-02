@@ -1,13 +1,15 @@
 ---
 name: x-video-clipping
 description: >-
-  Turn one long video already posted on X into a batch of native X clip drafts with X's own Clip video feature, so every clip credits and links back to the original post and sends views to it. Reads the transcript, picks the best 20 to 60 second moments, writes a reader-benefit hook for each, and saves each clip as a draft. Draft only, never posts.
+  Turn one long video already posted on X into a batch of native X clip drafts with X's own Clip video feature, so every clip credits and links back to the original post and sends views to it. Reads the transcript, picks the best 20 to 60 second moments, writes a reader-benefit hook for each, and saves each clip as a draft. Draft only, never posts. Saving drafts needs a browser the AI can control that is signed in to X; on Claude that is the Claude in Chrome extension.
   Triggers include set up X Video Clipping, run X Video Clipping, clip my latest video, check for new videos, and continue X Video Clipping. Start onboarding from Step 1 if setup is missing, then save a setup-complete note. For a one-off batch, use the supplied brief and ask for the caption perspective if needed.
 ---
 
 # X Video Clipping
 
 Turn one long video on X into 8 to 12 native clip drafts. Every native clip carries a "Clip from" label that links back to the original post, so the clips push views to the full video instead of competing with it.
+
+**Before you start:** the AI clips and saves drafts by working in your own browser, where you are already signed in to X. On Claude, install the **Claude in Chrome** extension and sign in to X in that Chrome. On other hosts, connect a browser tool that can act on a signed-in X account. Without one, it can still pick the moments and write the hooks from a transcript, but it cannot save drafts.
 
 ![X Video Clipping workflow](assets/x-clipping-workflow.png)
 
@@ -48,7 +50,7 @@ This is a skill file: plain-text instructions your AI follows so it can set this
 | Setup | No setup-complete note, or business context is missing which account the clips go on, which videos to clip, and how captions should sound | First message, then Opening message, then Step 1 |
 | Run | "clip my latest video" (no link needed), "clip this video" with a link, or "run X Video Clipping", with a completed setup or a clear one-off brief | The job, after setup |
 | Continue | "continue setup" or "continue X Video Clipping" | The first unfinished step |
-| Blocked | The browser is not signed in to X, or a secret would have to be pasted in chat | Pause and say what is missing. Never ask them to paste a password or a token |
+| Blocked | No browser tool is connected (on Claude: the Claude in Chrome extension is missing), the browser is not signed in to X, or a secret would have to be pasted in chat | Pause, say what is missing and how to set it up. Never ask them to paste a password or a token |
 | Fix | A draft has the wrong range, a weak hook, or a fact that is not in the video | The job, after setup |
 | Scheduled check | A scheduled task fires, or they say "check for new videos" | The job, after setup: Run on a schedule |
 
@@ -61,6 +63,8 @@ Send this before Step 1. Do not add a second question in the same message.
 "I'll set up X Video Clipping in 13 short steps. It takes about 10 minutes. At the end you get a saved setup note, and I can clip a video without asking these questions again.
 
 For the closest voice match, import an X copywriting skill trained on your own posts. Use your full X post history if you have it, or share a style guide or a few representative posts. The built-in caption guide works on its own, too.
+
+To save clips as drafts I need a browser I can control that is signed in to X. On Claude, that is the Claude in Chrome extension: install it and sign in to X in that Chrome before we start clipping.
 
 Do you already have something to paste or connect, such as a video link, your X copywriting skill, or notes about your apps? If you do, share it and I will recap it before starting. Otherwise, I will start with Step 1."
 
@@ -92,7 +96,7 @@ Ask: "Which tools should I use for this job (a browser signed in to X, a notes a
 
 Name each app and why, in one line:
 
-- A browser signed in to X: opens the video post, reads its auto-captions, and saves each clip as a draft. It never presses Post.
+- A browser signed in to X (required for drafts): opens the video post, reads its auto-captions, and saves each clip as a draft. It never presses Post. On Claude, this is the Claude in Chrome extension in the Chrome where they are signed in to X.
 - A notes app such as Notion: files the clip list with timestamps after you say yes.
 - A team chat such as Slack: lets the bot read the thread where a new video link is dropped, and reply with the clip list.
 
@@ -101,13 +105,13 @@ Connect each one as a connector (sometimes called an MCP). If it is not availabl
 Where to connect an app:
 
 - Grok Bot: the bot's tool connections. Store tokens as secrets, never in the chat.
-- Claude: the chat's connectors, or the browser extension for X.
+- Claude: install the Claude in Chrome extension from the Chrome Web Store, sign in to it with the same Claude account, and sign in to X in that Chrome. Claude in Chrome needs a paid Claude plan and desktop Google Chrome. The browser built into the Claude app is not signed in to their X account, so if it is the default, they switch Settings → Capabilities → Preferred browser to Chrome. Notion and Slack go in the chat's connectors.
 - ChatGPT: the chat's apps or connectors.
 - Cursor: the workspace tools.
 
 If an app is not available, they paste the transcript or the video link instead. Do not invent a price. "No paid calls" is a complete spend answer. Good enough: the apps, or "none", plus a spend answer.
 
-Example: "Use my browser where I am signed in to X. Post the clip list in Slack. No paid calls."
+Example: "Use Claude in Chrome, where I am signed in to X. Post the clip list in Slack. No paid calls."
 
 ### Step 4 of 13. The result
 
@@ -231,7 +235,7 @@ If a tool charged on this run, say what was spent, or say that nothing was spent
 
 ## Host compatibility
 
-This skill uses the portable Agent Skills structure supported by Claude Code, Codex, Hermes Agent, and OpenClaw. Picking moments and writing hooks are instruction-only. Reading captions and saving drafts need a browser tool that can act on the X web app while the person is signed in. Without one, work from a pasted transcript, return the ranges and hooks, and say that no drafts were saved.
+This skill uses the portable Agent Skills structure supported by Claude Code, Codex, Hermes Agent, and OpenClaw. Picking moments and writing hooks are instruction-only. Reading captions and saving drafts need a browser tool that can act on the X web app while the person is signed in: on Claude, the Claude in Chrome extension; on other hosts, their browser or computer-use tool. Without one, work from a pasted transcript, return the ranges and hooks, and say that no drafts were saved.
 
 ## Personalize or continue in generic mode
 
@@ -255,11 +259,11 @@ Recheck these if the run is long after November 2026. X changes features often.
 ## Steps
 
 1. **Find the video.** Use the post link they sent, or the newest native long video on the account. Skip moments already clipped.
-2. **Pull the transcript.** Read the video's auto-generated captions from the page (see [references/x-clipping-mechanics.md](references/x-clipping-mechanics.md)). If there are none, use a transcript they paste.
+2. **Pull the transcript.** Read the video's auto-generated captions from the page (see [references/x-clipping-mechanics.md](references/x-clipping-mechanics.md)). A new video may not have captions yet. Then use the YouTube transcript of the same video if it is there and the length matches, or a transcript they paste.
 3. **Pick 8 to 12 moments.** 20 to 60 seconds each, stands on its own, one useful idea or result, starts and ends on a sentence boundary. Prefer moments with a number, a named workflow, a strong opinion, or a before and after.
 4. **Write the captions.** Read [Caption Writing](references/caption-writing.md). Use the chosen perspective for every clip. Apply the user's X copywriting skill or voice examples when available. Use the bundled guide for the hook, supporting lines, and final fact and perspective check.
-5. **Save each clip as a draft.** In the X web composer, type the caption, then the video link on its own line, click **Clip**, set the start and end, click **Done**, close and **Save**. Exact steps are in the mechanics reference. Never click Post.
-6. **Check the drafts list.** One draft per clip, no duplicates.
+5. **Save each clip as a draft.** In the X web composer, type the caption, then the video link on the very next line with no blank line before it (a blank line shows the raw link above the posted clip). Click **Clip**, set the start and end, click **Done**, close and **Save**. Exact steps are in the mechanics reference. Never click Post.
+6. **Check the drafts list.** One draft per clip, no duplicates. Long drafts are cut off in the list, so open one to check its range if needed. To change a draft, reopen it, retype it and clip again: saving updates it in place.
 7. **Report back.** A table of range, hook and apps named, then anything to check before posting.
 
 ## Run on a schedule (optional)
@@ -289,7 +293,7 @@ If the browser is not signed in to X, or the page will not load, stop and tell t
 |---|---|---|---|
 | 1 | 00:00-00:31 | ... | ... |
 
-Before posting: open each draft and check it shows "Clip from". If it shows a plain link, click Clip and set the range again.
+Before posting: open each draft and check it shows "Clip from". A saved draft reopens as a plain link with ?t=start,end on it: click Clip and set the range from those numbers before posting.
 ```
 
 ## Do not
