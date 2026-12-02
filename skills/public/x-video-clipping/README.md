@@ -4,6 +4,8 @@ Turn one long video on X into a batch of native clip drafts. Every clip credits 
 
 When you import it, it walks you through setup step by step in the chat, one question at a time.
 
+> **You need a browser your AI can control, signed in to X.** The AI clips and saves drafts by working in your own browser, on your logged-in X account. On Claude, install the [Claude in Chrome](https://claude.com/chrome) extension (paid Claude plans, desktop Google Chrome only), sign in to it with your Claude account, and sign in to X in that same Chrome. If Claude defaults to its own built-in browser, switch it to Chrome in Settings → Capabilities → Preferred browser, because the built-in browser is not signed in to your X account. On Grok Bot, ChatGPT or Cursor, connect their browser tool instead. Without a browser it can still pick moments and write hooks from a transcript you paste, but it cannot save drafts on X.
+
 ![X Video Clipping workflow](assets/x-clipping-workflow.png)
 
 <details>
@@ -73,8 +75,9 @@ Keep these files together. Do not rename the folder.
 
 ### Claude
 
-1. Copy this folder to `~/.claude/skills/x-video-clipping/` for yourself, or to the project's `.claude/skills/x-video-clipping/`.
-2. Start a new chat so the skill is picked up.
+1. Install the [Claude in Chrome](https://claude.com/chrome) extension, sign in to it with your Claude account, and make sure you are signed in to X in that Chrome.
+2. Copy this folder to `~/.claude/skills/x-video-clipping/` for yourself, or to the project's `.claude/skills/x-video-clipping/`.
+3. Start a new chat so the skill is picked up.
 
 ### ChatGPT
 
@@ -91,7 +94,7 @@ Then just say hi. It will walk you through setup.
 ## What it needs from you
 
 - a long video (2 minutes or more) already posted natively on X
-- a browser signed in to X, or the transcript pasted in
+- the Claude in Chrome extension (on Claude) or another browser tool your AI can control, signed in to X. Without it you get ranges and hooks but no saved drafts
 - first-person or third-person captions, with the speaker’s name for third person
 - any preferences for tone and which app names to include
 
