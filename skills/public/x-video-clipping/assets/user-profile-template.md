@@ -20,7 +20,9 @@ updated: YYYY-MM-DD
 - Clips per video (default 8 to 12):
 - Clip length (default 20 to 60 seconds):
 - Where the clip list goes (chat, notes app, team chat):
-- Never post. Drafts only: yes
+- Drafts or scheduled posts (drafts only / schedule): TODO_REQUIRED
+- Posting schedule if scheduled (posts per day, times, time zone, start day):
+- Never post straight away: yes
 
 ## Captions
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "X Video Clipping"
   short_description: "Turn one long X video into native clip drafts"
-  default_prompt: "Use $x-video-clipping to draft clips from my latest long X video. Ask whether to write in first or third person if I haven’t specified. Save drafts only."
+  default_prompt: "Use $x-video-clipping to draft clips from my latest long X video. Ask whether to write in first or third person if I haven’t specified. Save drafts, or schedule them only if I set a posting schedule."
